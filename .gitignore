@@ -1,0 +1,86 @@
+# ==============================================
+# 通用忽略项（所有项目都适用）
+# ==============================================
+# 操作系统临时文件
+.DS_Store（macOS）
+Thumbs.db（Windows）
+desktop.ini（Windows）
+
+# 编辑器配置文件（VS Code/IDEA）
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+out/
+
+# 缓存文件
+*.cache
+*.tmp
+
+# ==============================================
+# Keil 项目专属忽略项（核心：忽略编译产物、中间文件，只保留源码和配置）
+# ==============================================
+# 编译产物
+*.axf
+*.elf
+*.hex
+*.bin
+*.lst
+*.map
+*.o
+*.obj
+*.crf
+*.lnp
+*.htm
+*.sct
+*.bak
+*.dep
+*.plc
+*.tmp
+*.log
+
+# Keil 工程中间文件夹
+Objects/
+Listings/
+output/
+build/
+
+# Keil 配置缓存
+*.uvoptx.bak
+*.uvprojx.bak
+*.uvgui.*
+
+# ==============================================
+# 前后端项目专属忽略项（覆盖前端 Vue/React + 后端 Java/Node.js）
+# ==============================================
+# 前端依赖文件夹
+node_modules/
+bower_components/
+
+# 前端编译产物
+dist/
+build/
+public/assets/
+*.min.js
+*.min.css
+
+# 后端依赖/编译产物
+target/（Java Maven/Gradle）
+vendor/（PHP Composer）
+__pycache__/（Python）
+*.pyc
+*.class
+*.jar
+
+# 前后端日志/配置文件（敏感信息，不提交）
+*.log
+*.env
+*.env.local
+application-dev.yml
+application-prod.yml
+
+# 打包文件
+*.zip
+*.rar
+*.tar.gz
