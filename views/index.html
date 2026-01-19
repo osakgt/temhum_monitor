@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>温湿度监控系统</title>
+  <!-- 仅引入 Bootstrap（样式+模态框）和 ECharts -->
+  <link href="/javascripts/bootstrap.min.css" rel="stylesheet">
+  <link href="/stylesheets/style.css" rel="stylesheet">
+  </head>
+<body class="container mt-5">
+  <h1 class="text-center mb-5">温湿度实时监控</h1>
+
+  <!-- 温湿度卡片 -->
+  <div class="row gap-4">
+    <!-- 温度卡片 -->
+    <div class="col-md-6">
+      <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+          <h5 class="card-title mb-0">温度监测</h5>
+          <img src="/images/温度.png" alt="" style="width: 24px; height: 24px;">
+        </div>
+        <div class="card-body text-center" >
+          <p class="card-text fs-3" id="temperature">--℃</p>
+          <p class="card-text text-muted" id="temp-update-time">暂无数据</p>
+          <!-- 打开温度图表模态框的按钮 -->
+          <button class="btn btn-primary "  data-bs-toggle="modal" data-bs-target="#tempChartModal">查看图表</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 湿度卡片 -->
+    <div class="col-md-6">
+      <div class="card shadow-lg">
+        <div class="card-header bg-success text-white">
+          <h5 class="card-title mb-0">湿度监测</h5>
+          <img src="/images/湿度.png" alt="" style="width: 24px; height: 24px;">
+        </div>
+        <div class="card-body text-center">
+          <p class="card-text fs-3" id="humidity">--%RH</p>
+          <p class="card-text text-muted" id="hum-update-time">暂无数据</p>
+          <!-- 打开湿度图表模态框的按钮 -->
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#humChartModal">查看图表</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 温度图表模态框（ID：tempChartModal） -->
+  <div class="modal fade" id="tempChartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">温度变化趋势</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- 温度图表容器（ID：tempChart，必须设宽高） -->
+          <div id="tempChart" style="width: 100%; height: 450px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 湿度图表模态框（ID：humChartModal） -->
+  <div class="modal fade" id="humChartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">湿度变化趋势</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- 湿度图表容器（ID：humChart） -->
+          <div id="humChart" style="width: 100%; height: 450px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入原生 JS 逻辑 -->
+  <script src="/javascripts/index.js"></script>
+  <script src="/javascripts/jquery.min.js"></script>
+  <script src="/javascripts/bootstrap.min.js"></script>
+  <script src="/javascripts/echarts.min.js"></script>
+  <script src="/javascripts/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
